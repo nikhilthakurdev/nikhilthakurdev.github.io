@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikhil Thakur, Senior Frontend Engineer (Remote)</title>
+  <meta name="description" content="Senior frontend engineer with 14+ years of experience in fintech and public-sector platforms. React, Angular, TypeScript, micro-frontends, design systems and AI-driven delivery with Claude Code. Works remotely with European teams.">
+  <link rel="canonical" href="https://nikhilthakurdev.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://nikhilthakurdev.github.io/">
+  <meta property="og:title" content="Nikhil Thakur, Senior Frontend Engineer (Remote)">
+  <meta property="og:description" content="UI from requirement to production. React, Angular, TypeScript, design systems and AI-driven delivery.">
+  <meta property="og:image" content="https://nikhilthakurdev.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0E3B36">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nikhil Thakur",
+    "jobTitle": "Senior Frontend Engineer",
+    "url": "https://nikhilthakurdev.github.io/",
+    "email": "mailto:nikhil.thakurr@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+    "sameAs": ["https://www.linkedin.com/in/nikhilthakurr", "https://github.com/nikhilthakurdev"],
+    "knowsAbout": ["Frontend architecture", "React", "Angular", "TypeScript", "Micro-frontends", "Design systems", "AI-assisted software development", "Claude Code", "Model Context Protocol", "FinTech"]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap top">
+    <p class="who"><strong>Nikhil Thakur</strong> <span>Senior Frontend Engineer, remote</span></p>
+    <nav aria-label="Main">
+      <a href="#ai">AI workflow</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1>I take UI from requirement to production</h1>
+      <p>I’m a senior frontend engineer with 14+ years of experience, working remotely from India with teams in Europe. I build with React, Angular and TypeScript.</p>
+      <p>I use AI agents to build faster. The design, the review and the result are my responsibility.</p>
+      <p class="actions">
+        <a class="btn" href="mailto:nikhil.thakurr@gmail.com">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/nikhilthakurr">LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/nikhilthakurdev">GitHub</a>
+      </p>
+    </div>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">One feature, start to finish</h2>
+
+      <div class="stages" role="tablist" aria-label="Stages of the feature">
+        <button role="tab" id="t-requirement" aria-controls="p-requirement" aria-selected="false" tabindex="-1">Requirement</button>
+        <button role="tab" id="t-design" aria-controls="p-design" aria-selected="false" tabindex="-1">Design</button>
+        <button role="tab" id="t-build" aria-controls="p-build" aria-selected="false" tabindex="-1">Build</button>
+        <button role="tab" id="t-review" aria-controls="p-review" aria-selected="false" tabindex="-1">Review</button>
+        <button role="tab" id="t-live" aria-controls="p-live" aria-selected="true">Live</button>
+      </div>
+
+      <div class="canvas">
+        <!-- Requirement -->
+        <div class="panel split" role="tabpanel" id="p-requirement" aria-labelledby="t-requirement" tabindex="0" hidden>
+          <div class="sheet">
+            <h3>Card limit</h3>
+            <p>A customer can change their daily card limit.</p>
+            <p>They can see how much they have left to spend today.</p>
+            <p>A limit above €5,000 needs a second check.</p>
+          </div>
+          <div class="notes">
+            <p class="tag tag-me">Nikhil asks</p>
+            <ul>
+              <li>What if they pick less than they have already spent today?</li>
+              <li>What do they see if saving fails?</li>
+              <li>Is exactly €5,000 above the line or not?</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="panel split" role="tabpanel" id="p-design" aria-labelledby="t-design" tabindex="0" hidden>
+          <div class="wire" aria-hidden="true">
+            <span class="w-title">Title and current limit</span>
+            <span class="w-value">New limit</span>
+            <span class="w-slider">Slider, €0 to €10,000</span>
+            <span class="w-msg">Message: left today, warning or error</span>
+            <span class="w-btn">Save</span>
+          </div>
+          <div class="notes">
+            <p class="tag tag-me">Nikhil designs</p>
+            <pre><code>type LimitStatus =
+  | 'ok'
+  | 'needs-check'
+  | 'below-spent';
+
+interface LimitCheck {
+  status: LimitStatus;
+  leftToday: number;
+}</code></pre>
+            <p>Every state is agreed before any code: ready, warning, saving, saved and failed.</p>
+          </div>
+        </div>
+
+        <!-- Build -->
+        <div class="panel split" role="tabpanel" id="p-build" aria-labelledby="t-build" tabindex="0" hidden>
+          <div class="draft" aria-hidden="true">
+            <b>Card limit</b>
+            <i class="d-track"></i>
+            <span>500</span>
+            <em>Save</em>
+          </div>
+          <div class="notes">
+            <p class="tag tag-ai">AI agent builds</p>
+            <ol class="log">
+              <li>Read the repository guidelines</li>
+              <li>Reused the shared slider and button</li>
+              <li>Wrote the component and first specs</li>
+              <li class="stop">Tried to commit. A hook blocked it: a person reviews first.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Review -->
+        <div class="panel split" role="tabpanel" id="p-review" aria-labelledby="t-review" tabindex="0" hidden>
+          <div class="notes">
+            <p class="tag tag-me">Nikhil reviews</p>
+            <ul>
+              <li>The slider has no label, so a screen reader only says a number.</li>
+              <li>€640 is already spent, so €500 can’t be allowed.</li>
+              <li>Nothing happens when saving fails.</li>
+            </ul>
+          </div>
+          <div class="checks">
+            <button type="button" class="btn btn-small" id="run-checks">Run the checks</button>
+            <ul id="check-list"></ul>
+            <p id="check-result" role="status">These run on the real code behind the Live tab.</p>
+          </div>
+        </div>
+
+        <!-- Live -->
+        <div class="panel live" role="tabpanel" id="p-live" aria-labelledby="t-live" tabindex="0">
+          <div class="frame">
+            <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
+            <form class="limit" id="limit-form" novalidate>
+              <div class="limit-head">
+                <h3>Daily card limit</h3>
+                <p>Now <span id="limit-current">€3,000</span></p>
+              </div>
+              <div id="limit-edit">
+                <label for="limit-range">New limit</label>
+                <output for="limit-range" id="limit-value">€4,200</output>
+                <input type="range" id="limit-range" min="0" max="10000" step="100" value="4200" aria-describedby="limit-message">
+                <p class="range-ends" aria-hidden="true"><span>€0</span><span>€10,000</span></p>
+              </div>
+              <div id="limit-confirm" hidden>
+                <p class="ask" id="limit-ask" tabindex="-1"></p>
+                <p>Limits above €5,000 need this second check. You can lower it again at any time.</p>
+              </div>
+              <p class="msg" id="limit-message" role="status"></p>
+              <div class="limit-actions">
+                <button type="submit" class="btn-pine" id="limit-save">Save limit</button>
+                <button type="button" class="btn-quiet" id="limit-back" hidden>Go back</button>
+              </div>
+            </form>
+            <span class="cursor c-ai" aria-hidden="true"><svg viewBox="0 0 34 38"><path d="M4 3 30 17 17 20 11 33Z"/></svg><b>AI agent built</b></span>
+            <span class="cursor c-me" aria-hidden="true"><svg viewBox="0 0 34 38"><path d="M4 3 30 17 17 20 11 33Z"/></svg><b>Nikhil reviewed</b></span>
+          </div>
+          <label class="fail"><input type="checkbox" id="limit-fail"> Make the next save fail</label>
+        </div>
+      </div>
+
+      <div class="demo-foot">
+        <p>An invented example with made-up data, not client work.</p>
+        <button type="button" class="btn btn-small" id="demo-next">Start from the requirement</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+  <section class="wrap band" id="ai">
+    <div class="band-head">
+      <h2>How I work with AI agents</h2>
+      <p>Speed only helps if the code stays safe to change. So I set up the codebase first, and then let agents work inside it.</p>
+    </div>
+    <div class="ai-grid">
+      <dl class="rules">
+        <div><dt>Guidelines in the repository</dt><dd>Agents read how this codebase is built before they write a line.</dd></div>
+        <div><dt>Reusable skills</dt><dd>Repeated jobs are written down once, so they are done the same way every time.</dd></div>
+        <div><dt>MCP servers</dt><dd>Agents get context from development tools instead of guessing.</dd></div>
+        <div><dt>Hooks that say no</dt><dd>Unsafe edits, commits and pushes are blocked automatically.</dd></div>
+        <div><dt>Human review</dt><dd>A person reviews every AI-assisted change before it goes in.</dd></div>
+      </dl>
+      <figure class="code">
+        <pre><code><span class="c"># Runs before every shell command the agent tries.</span>
+<span class="c"># Exit code 2 stops the command and says why.</span>
+
+command=$(jq -r '.tool_input.command')
+
+if echo "$command" | grep -Eq 'git (commit|push)'; then
+  echo "A person reviews before commit or push." &gt;&amp;2
+  exit 2
+fi</code></pre>
+        <figcaption>A small example of a Claude Code hook.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap band" id="experience">
+    <div class="band-head"><h2>Experience</h2></div>
+
+    <article class="job">
+      <div class="job-meta">
+        <p class="job-org">Calamatta Cuschieri (Moneybase)</p>
+        <p>Senior Frontend Engineer</p>
+        <p>July 2026 to now</p>
+        <p>Regulated fintech, Malta. Remote.</p>
+      </div>
+      <div class="job-body">
+        <h3>Sole frontend engineer, from requirement to release</h3>
+        <ul>
+          <li>Turn business requirements into a technical design, then build, test, release and monitor the feature.</li>
+          <li>Build AML monitoring, client onboarding, corporate actions, portfolio, order and statement screens for operations and compliance teams.</li>
+          <li>Set up the codebase for AI coding agents with Claude Code and MCP, with a person reviewing every change.</li>
+          <li>Upgraded a production app from Angular 19 to 21, with its UI library and Nx 22 tooling, in controlled steps.</li>
+          <li>Moved the UI towards one design system with tokens and shared components, which cut duplicated code.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta">
+        <p class="job-org">Framsikt</p>
+        <p>Senior Frontend Engineer</p>
+        <p>March 2020 to May 2026</p>
+        <p>Public-sector SaaS, Norway. Remote.</p>
+      </div>
+      <div class="job-body">
+        <h3>UI architecture for a platform used by 250+ Norwegian municipalities</h3>
+        <ul>
+          <li>Led UI architecture across 15+ feature domains.</li>
+          <li>Designed a micro-frontend architecture with Module Federation, so apps could be released on their own without downtime.</li>
+          <li>Built a Storybook design system of 50+ components, and a configuration-driven grid layer that cut boilerplate by about 30%.</li>
+          <li>Introduced GitHub Copilot and CodeRabbit with shared review standards. Delivery sped up by about 40% and pull request reviews got about 30% shorter.</li>
+          <li>Built internal and prototype work in React and Next.js alongside the main Angular platform.</li>
+          <li>Mentored 8+ engineers and set standards for performance, WCAG 2.1 accessibility and testing.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta">
+        <p class="job-org">Framsikt</p>
+        <p>Senior Frontend Engineer, founding team</p>
+        <p>March 2017 to February 2020</p>
+        <p>Bengaluru, India</p>
+      </div>
+      <div class="job-body">
+        <h3>Founding offshore engineer</h3>
+        <ul>
+          <li>Co-designed the frontend architecture that later scaled to 250+ municipalities.</li>
+          <li>Worked directly with Norwegian product owners, including two visits on site.</li>
+          <li>Built the component library that later features were based on, and set up CI/CD and automated tests.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta">
+        <p class="job-org">Harman International</p>
+        <p>Senior Product Development Engineer</p>
+        <p>July 2012 to February 2017</p>
+        <p>Bengaluru, India</p>
+      </div>
+      <div class="job-body">
+        <h3>Trading and planning products</h3>
+        <ul>
+          <li>Worked on Misys Summit FT, a treasury and capital markets system for investment banks.</li>
+          <li>Built planning dashboards with AngularJS and Highcharts for sales and supply chain teams.</li>
+          <li>Progressed from Associate to Senior Engineer in five years.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="tint" id="projects">
+    <div class="wrap band">
+      <div class="band-head">
+        <h2>Open-source projects</h2>
+        <p>Personal projects where I try out an architecture and write down why it works.</p>
+      </div>
+
+      <article class="project">
+        <div>
+          <h3>React and Angular micro-frontends</h3>
+          <p>A React shell loads an Angular sign-in app and a React dashboard at runtime. Each part can be built and deployed on its own, and if one fails to load the rest keeps working.</p>
+          <p class="with">React 18, Angular 17, TypeScript, Webpack 5 Module Federation</p>
+          <p><a href="https://github.com/nikhilthakurdev/module-federation-react-angular-demo">See the micro-frontend code</a></p>
+        </div>
+        <figure class="fig mf">
+          <div class="mf-shell" role="img" aria-label="A React 18 shell contains an Angular 17 sign-in app and a React 18 dashboard."><b>Shell</b><span>React 18</span>
+            <div class="mf-row">
+              <div class="mf-box"><b>Sign-in</b><span>Angular 17</span></div>
+              <div class="mf-box"><b>Dashboard</b><span>React 18</span></div>
+            </div>
+          </div>
+          <figcaption>Sign-in sends a typed browser event, <code>mfe:login:success</code>. The shell hears it and opens the dashboard.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>AI Insight Dashboard</h3>
+          <p>AI features are hard to build a UI on when the answer is free text. Here the API returns strict, typed JSON, so each widget knows exactly what it will get. The AI responses are mocked for now.</p>
+          <p class="with">Angular 21 with Signals, NestJS, Nx, Tailwind CSS, TypeScript</p>
+          <p><a href="https://github.com/nikhilthakurdev/AI-Insight-Dashboard">See the dashboard code</a></p>
+        </div>
+        <div class="fig">
+          <pre><code>interface AiJsonResponse&lt;T&gt; {
+  schemaVersion: string;
+  data: T;
+}
+
+interface DocumentSummary {
+  summary: string;
+  bullets: string[];
+  confidence: number;
+}</code></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap band" id="stack">
+    <div class="band-head"><h2>What I work with</h2></div>
+    <dl class="stack">
+      <div><dt>In production</dt><dd>Angular, TypeScript, RxJS, NgRx, Nx, Module Federation, Storybook, PrimeNG, Kendo UI, SCSS, Jest, Jasmine, Cypress</dd></div>
+      <div><dt>AI-driven delivery</dt><dd>Claude Code, MCP servers, agent skills, hooks, GitHub Copilot, CodeRabbit</dd></div>
+      <div><dt>Internal tools, prototypes and open source</dt><dd>React, Next.js, NestJS, Webpack, Tailwind CSS</dd></div>
+      <div><dt>Adding now</dt><dd>Playwright with TypeScript, page objects and GitHub Actions</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap band" id="remote">
+    <div class="band-head">
+      <h2>Working remotely</h2>
+      <p>Fully remote since 2020, and in distributed teams since 2017. This is how much of a 9 to 5 day I share with each city.</p>
+    </div>
+    <ul class="hours">
+      <li><span>London, Lisbon</span><i style="--full:8;--part:8"></i><b>All day</b></li>
+      <li><span>Berlin, Warsaw</span><i style="--full:8;--part:8"></i><b>All day</b></li>
+      <li><span>New York</span><i style="--full:2;--part:3"></i><b>2 to 3 hours</b></li>
+    </ul>
+  </section>
+
+  <section class="wrap band" id="learning">
+    <div class="band-head"><h2>Courses and education</h2></div>
+    <dl class="stack">
+      <div><dt>Anthropic, 2026</dt><dd>Claude Code in Action, Claude Code 101, Introduction to Model Context Protocol, Building effective human-agent teams, AI capabilities and limitations</dd></div>
+      <div><dt>DeepLearning.AI, 2026</dt><dd><a href="https://www.coursera.org/account/accomplishments/verify/Y0VMYFKGFPBV">Generative AI with Large Language Models</a></dd></div>
+      <div><dt>LinkedIn Learning, 2026</dt><dd>Angular: Building Large Applications, Advanced TypeScript Concepts, Learning RxJS</dd></div>
+      <div><dt>Education</dt><dd>Master of Computer Applications, Maharishi Markandeshwar University, 2012<br>Bachelor of Computer Applications, Himachal Pradesh University, 2008</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Talk to me about frontend architecture or AI-assisted delivery</h2>
+    <ul>
+      <li><a href="mailto:nikhil.thakurr@gmail.com">nikhil.thakurr@gmail.com</a></li>
+      <li><a href="tel:+919483634798">+91 94836 34798</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilthakurr">linkedin.com/in/nikhilthakurr</a></li>
+      <li><a href="https://github.com/nikhilthakurdev">github.com/nikhilthakurdev</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
